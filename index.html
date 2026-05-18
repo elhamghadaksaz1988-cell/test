@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Organizational Structure — Pernod Ricard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  font-family:'Noto Sans',sans-serif;
+  background:#F8F5EE;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+.wrap{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* HERO */
+.hero{
+  background:#1A2B4A;
+  padding:clamp(7px,1.5vh,14px) clamp(12px,2vw,22px) clamp(6px,1.2vh,12px);
+  position:relative;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.hero::after{
+  content:'';position:absolute;right:-20px;top:-20px;
+  width:90px;height:90px;border-radius:50%;
+  border:2px solid #C9A84C;opacity:.12;pointer-events:none;
+}
+.hero h1{
+  font-size:clamp(12px,1.8vw,18px);
+  font-weight:700;color:#fff;line-height:1.3;margin-bottom:3px;
+}
+.hero p{
+  font-size:clamp(10px,1.2vw,13px);
+  color:rgba(255,255,255,.58);line-height:1.45;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  background:#1A2B4A;
+  padding:0 clamp(10px,2vw,18px);
+  border-top:1px solid rgba(255,255,255,.07);
+  flex-shrink:0;
+}
+.tab{
+  font-family:'Noto Sans',sans-serif;
+  font-size:clamp(10px,1.2vw,12px);
+  font-weight:600;
+  color:rgba(255,255,255,.42);
+  padding:clamp(5px,1vh,9px) clamp(10px,1.5vw,16px);
+  border:none;background:none;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all .2s;white-space:nowrap;
+}
+.tab.active{color:#C9A84C;border-bottom-color:#C9A84C}
+.tab:hover:not(.active){color:rgba(255,255,255,.75)}
+
+/* CONTENT */
+.content{
+  flex:1;
+  overflow:hidden;
+  padding:clamp(6px,1.2vh,12px) clamp(10px,1.8vw,18px) clamp(4px,.8vh,8px);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+
+.chapter{display:none;flex-direction:column;height:100%;min-height:0}
+.chapter.active{display:flex}
+
+.sec-label{
+  font-size:clamp(8px,1vw,10px);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:#C9A84C;margin-bottom:2px;flex-shrink:0;
+}
+.sec-title{
+  font-size:clamp(11px,1.5vw,15px);font-weight:700;
+  color:#1A2B4A;margin-bottom:2px;flex-shrink:0;
+}
+.sec-sub{
+  font-size:clamp(9px,1.1vw,12px);color:#6B7280;
+  margin-bottom:clamp(4px,.8vh,8px);line-height:1.4;flex-shrink:0;
+}
+
+/* SCENE CARD */
+.scene-card{
+  background:#fff;border-radius:9px;
+  border:1px solid rgba(26,43,74,.09);
+  overflow:hidden;
+  margin-bottom:clamp(4px,.7vh,8px);
+  flex-shrink:0;
+}
+.scene-card svg{display:block;width:100%;height:auto}
+
+.story-row{padding:clamp(5px,.8vh,9px) clamp(8px,1.2vw,14px);border-top:1px solid rgba(26,43,74,.06)}
+.story-t{font-size:clamp(10px,1.1vw,12px);font-weight:700;color:#1A2B4A;margin-bottom:2px}
+.story-p{font-size:clamp(9px,1.05vw,11px);line-height:1.55;color:#4B5563}
+.hl{
+  background:#F3F0E8;border-left:3px solid #C9A84C;
+  border-radius:0 6px 6px 0;
+  padding:clamp(4px,.6vh,7px) clamp(8px,1vw,12px);
+  margin-top:5px;
+  font-size:clamp(9px,1.05vw,11px);color:#1A2B4A;line-height:1.5;
+}
+
+/* CHAOS ROW */
+.chaos-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:clamp(4px,.6vw,7px);
+  margin-bottom:clamp(4px,.6vh,7px);
+  flex-shrink:0;
+}
+.team-b{border-radius:7px;padding:clamp(5px,.7vh,8px) clamp(7px,.9vw,11px)}
+.team-b.fin{background:rgba(122,80,33,.08);border:1px solid rgba(122,80,33,.2)}
+.team-b.sal{background:rgba(198,58,47,.08);border:1px solid rgba(198,58,47,.18)}
+.team-b.sup{background:rgba(77,74,145,.09);border:1px solid rgba(77,74,145,.2)}
+.team-n{
+  font-size:clamp(8px,.95vw,10px);font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;
+}
+.team-b.fin .team-n{color:#7A5021}
+.team-b.sal .team-n{color:#C63A2F}
+.team-b.sup .team-n{color:#4D4A91}
+.team-says{font-size:clamp(9px,1.05vw,11px);font-style:italic;color:#374151}
+
+.result-block{
+  background:#FEF2F2;border:1px solid #FECACA;
+  border-radius:7px;
+  padding:clamp(5px,.7vh,8px) clamp(8px,1.1vw,13px);
+  font-size:clamp(9px,1.05vw,11px);color:#7F1D1D;line-height:1.5;
+  flex-shrink:0;
+}
+
+/* CLICK HINT */
+.click-hint{
+  text-align:center;font-size:clamp(9px,1vw,11px);
+  color:#9CA3AF;padding:3px 0 2px;font-style:italic;flex-shrink:0;
+}
+
+/* INFO PANEL */
+.info-panel{
+  padding:clamp(5px,.8vh,9px) clamp(8px,1.2vw,14px);
+  border-top:1px solid rgba(26,43,74,.07);
+  display:none;flex-shrink:0;
+}
+.info-panel.show{display:block}
+.info-stream-tag{
+  display:inline-block;font-size:clamp(8px,.9vw,10px);
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 9px;border-radius:4px;margin-bottom:4px;
+}
+.info-title{font-size:clamp(10px,1.2vw,13px);font-weight:700;color:#1A2B4A;margin-bottom:3px}
+.info-desc{font-size:clamp(9px,1.05vw,11px);line-height:1.65;color:#4B5563}
+.info-pr{
+  margin-top:5px;font-size:clamp(8px,.95vw,10px);font-weight:600;
+  color:#1A2B4A;background:#F3F0E8;border-radius:5px;
+  padding:clamp(4px,.6vh,7px) clamp(7px,1vw,11px);line-height:1.45;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Organizational Structure: The City Without a Map</h1>
+    <p>Click on each part to understand why the Organizational Structure matters.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="go(0)">Part 1 &mdash; The Problem</button>
+    <button class="tab" onclick="go(1)">Part 2 &mdash; City Map &amp; Org Structure</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════ PART 1 ══════ -->
+    <div class="chapter active" id="pc0">
+      <div class="sec-label">Part 1 of 2</div>
+      <div class="sec-title">A city with no map</div>
+      <div class="sec-sub">Why a shared Organizational Structure is critical for every stream</div>
+
+      <div class="scene-card">
+        <svg viewBox="0 0 672 148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="672" height="148" fill="#D6EAF5"/>
+          <ellipse cx="90" cy="18" rx="44" ry="11" fill="#fff" opacity=".66"/>
+          <ellipse cx="126" cy="12" rx="30" ry="9" fill="#fff" opacity=".5"/>
+          <ellipse cx="420" cy="10" rx="46" ry="11" fill="#fff" opacity=".58"/>
+          <rect y="110" width="672" height="38" fill="#C8B98A"/>
+          <rect y="101" width="672" height="12" fill="#9B9180"/>
+          <line x1="0" y1="107" x2="672" y2="107" stroke="#fff" stroke-width="1.2" stroke-dasharray="18 10" opacity=".3"/>
+          <rect y="97" width="672" height="6" fill="#B0A888"/>
+
+          <!-- B1 office R2D -->
+          <rect x="18" y="24" width="92" height="76" rx="5" fill="#7A5021" opacity=".13"/>
+          <rect x="18" y="24" width="92" height="76" rx="5" fill="none" stroke="#7A5021" stroke-width="1.5"/>
+          <rect x="58" y="8" width="2" height="18" fill="#7A5021" opacity=".7"/>
+          <polygon points="60,8 72,13 60,18" fill="#7A5021" opacity=".7"/>
+          <rect x="27" y="34" width="11" height="12" rx="2" fill="#7A5021" opacity=".35"/>
+          <rect x="44" y="34" width="11" height="12" rx="2" fill="#7A5021" opacity=".35"/>
+          <rect x="61" y="34" width="11" height="12" rx="2" fill="#7A5021" opacity=".35"/>
+          <rect x="78" y="34" width="11" height="12" rx="2" fill="#7A5021" opacity=".3"/>
+          <rect x="27" y="52" width="11" height="12" rx="2" fill="#7A5021" opacity=".28"/>
+          <rect x="44" y="52" width="11" height="12" rx="2" fill="#7A5021" opacity=".28"/>
+          <rect x="61" y="52" width="11" height="12" rx="2" fill="#7A5021" opacity=".28"/>
+          <rect x="78" y="52" width="11" height="12" rx="2" fill="#7A5021" opacity=".24"/>
+          <rect x="27" y="70" width="11" height="10" rx="2" fill="#7A5021" opacity=".2"/>
+          <rect x="44" y="70" width="11" height="10" rx="2" fill="#7A5021" opacity=".2"/>
+          <rect x="61" y="70" width="11" height="10" rx="2" fill="#7A5021" opacity=".2"/>
+          <rect x="78" y="70" width="11" height="10" rx="2" fill="#7A5021" opacity=".17"/>
+          <rect x="48" y="86" width="20" height="14" rx="3" fill="#7A5021" opacity=".4"/>
+          <text x="65" y="19" font-size="15" fill="#C63A2F" font-weight="700" font-family="Noto Sans,sans-serif" opacity=".8">?</text>
+
+          <!-- B2 factory S2P -->
+          <rect x="155" y="44" width="98" height="56" rx="5" fill="#C9A020" opacity=".12"/>
+          <rect x="155" y="44" width="98" height="56" rx="5" fill="none" stroke="#C9A020" stroke-width="1.5"/>
+          <rect x="164" y="20" width="9" height="28" rx="3" fill="#9A7A10" opacity=".6"/>
+          <rect x="182" y="9" width="9" height="39" rx="3" fill="#9A7A10" opacity=".6"/>
+          <rect x="200" y="22" width="9" height="26" rx="3" fill="#9A7A10" opacity=".6"/>
+          <ellipse cx="168" cy="16" rx="7" ry="4" fill="#B8C4CE" opacity=".4"/>
+          <ellipse cx="186" cy="4" rx="7" ry="4" fill="#B8C4CE" opacity=".36"/>
+          <ellipse cx="204" cy="18" rx="6" ry="3" fill="#B8C4CE" opacity=".34"/>
+          <rect x="164" y="56" rx="2" width="15" height="12" fill="#C9A020" opacity=".5"/>
+          <rect x="186" y="56" rx="2" width="15" height="12" fill="#C9A020" opacity=".5"/>
+          <rect x="208" y="56" rx="2" width="15" height="12" fill="#C9A020" opacity=".46"/>
+          <rect x="178" y="76" width="22" height="21" rx="2" fill="#9A7A10" opacity=".32"/>
+          <text x="193" y="4" font-size="15" fill="#C63A2F" font-weight="700" font-family="Noto Sans,sans-serif" opacity=".8">?</text>
+
+          <!-- B3 tower O2C -->
+          <rect x="296" y="16" width="90" height="84" rx="5" fill="#C63A2F" opacity=".09"/>
+          <rect x="296" y="16" width="90" height="84" rx="5" fill="none" stroke="#C63A2F" stroke-width="1.5"/>
+          <line x1="299" y1="29" x2="383" y2="29" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+          <line x1="299" y1="41" x2="383" y2="41" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+          <line x1="299" y1="53" x2="383" y2="53" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+          <line x1="299" y1="65" x2="383" y2="65" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+          <line x1="299" y1="77" x2="383" y2="77" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+          <line x1="299" y1="89" x2="383" y2="89" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+          <line x1="341" y1="16" x2="341" y2="100" stroke="#C63A2F" stroke-width=".7" opacity=".14"/>
+          <rect x="305" y="24" width="72" height="10" rx="2" fill="#C63A2F" opacity=".11"/>
+          <rect x="316" y="90" width="34" height="10" rx="2" fill="#8B2020" opacity=".3"/>
+          <text x="333" y="8" font-size="15" fill="#C63A2F" font-weight="700" font-family="Noto Sans,sans-serif" opacity=".8">?</text>
+
+          <!-- B4 warehouse F2S -->
+          <rect x="442" y="62" width="210" height="38" rx="5" fill="#4D4A91" opacity=".09"/>
+          <rect x="442" y="62" width="210" height="38" rx="5" fill="none" stroke="#4D4A91" stroke-width="1.5"/>
+          <polygon points="432,64 662,64 650,44 444,44" fill="#36346B" opacity=".13"/>
+          <polygon points="432,64 662,64 650,44 444,44" fill="none" stroke="#4D4A91" stroke-width="1"/>
+          <rect x="454" y="72" width="28" height="28" rx="2" fill="#36346B" opacity=".2"/>
+          <rect x="490" y="72" width="28" height="28" rx="2" fill="#36346B" opacity=".2"/>
+          <rect x="526" y="72" width="28" height="28" rx="2" fill="#36346B" opacity=".2"/>
+          <rect x="562" y="72" width="28" height="28" rx="2" fill="#36346B" opacity=".18"/>
+          <rect x="598" y="72" width="28" height="28" rx="2" fill="#36346B" opacity=".16"/>
+          <rect x="455" y="67" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+          <rect x="474" y="67" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+          <rect x="493" y="67" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+          <rect x="512" y="67" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+          <text x="550" y="36" font-size="15" fill="#C63A2F" font-weight="700" font-family="Noto Sans,sans-serif" opacity=".8">?</text>
+
+          <!-- Crossed signs -->
+          <rect x="118" y="82" width="2" height="16" fill="#9B9180"/>
+          <rect x="112" y="76" width="13" height="8" rx="2" fill="#9B9180"/>
+          <line x1="110" y1="74" x2="127" y2="86" stroke="#C63A2F" stroke-width="1.8" opacity=".7" stroke-linecap="round"/>
+          <rect x="395" y="78" width="2" height="20" fill="#9B9180"/>
+          <rect x="389" y="72" width="13" height="8" rx="2" fill="#9B9180"/>
+          <line x1="387" y1="70" x2="404" y2="82" stroke="#C63A2F" stroke-width="1.8" opacity=".7" stroke-linecap="round"/>
+
+          <!-- People -->
+          <circle cx="258" cy="90" r="7" fill="#E8A020"/>
+          <rect x="253" y="98" width="10" height="8" rx="2" fill="#C88010"/>
+          <rect x="264" y="94" width="11" height="9" rx="2" fill="#C9A84C"/>
+          <text x="228" y="120" font-size="8" fill="#6B7280" font-family="Noto Sans,sans-serif">Delivery driver</text>
+          <text x="222" y="130" font-size="8" fill="#C63A2F" font-family="Noto Sans,sans-serif" font-weight="600">"Where do I go?"</text>
+          <circle cx="414" cy="88" r="7" fill="#C63A2F"/>
+          <rect x="409" y="96" width="10" height="8" rx="2" fill="#991B1B"/>
+          <text x="386" y="120" font-size="8" fill="#6B7280" font-family="Noto Sans,sans-serif">Firefighter</text>
+          <text x="372" y="130" font-size="8" fill="#C63A2F" font-family="Noto Sans,sans-serif" font-weight="600">"No address found!"</text>
+
+          <!-- Banner -->
+          <rect x="196" y="136" width="280" height="12" rx="3" fill="#C63A2F" opacity=".1"/>
+          <rect x="196" y="136" width="280" height="12" rx="3" fill="none" stroke="#C63A2F" stroke-width=".7" opacity=".4"/>
+          <text x="336" y="145" text-anchor="middle" font-size="8" fill="#C63A2F" font-weight="700" font-family="Noto Sans,sans-serif">No street names &middot; No codes &middot; No shared map</text>
+        </svg>
+
+        <div class="story-row">
+          <div class="story-t">The city exists. People are busy. But nothing works.</div>
+          <div class="story-p">A delivery driver arrives but has no "Loading Dock" defined. A firefighter gets an emergency call but "The East Wing" is not on any map. Without a shared reference, nothing connects.</div>
+          <div class="hl">This is exactly what happens inside Pernod Ricard without a defined <strong>Organizational Structure.</strong></div>
+        </div>
+      </div>
+
+      <div class="chaos-row">
+        <div class="team-b fin"><div class="team-n">R2D &mdash; Finance</div><div class="team-says">"Legal Entity FR-01"</div></div>
+        <div class="team-b sal"><div class="team-n">O2C &mdash; Sales</div><div class="team-says">"Regional Hub South"</div></div>
+        <div class="team-b sup"><div class="team-n">S2P / F2S</div><div class="team-says">"Site 04"</div></div>
+      </div>
+
+      <div class="result-block">Same physical warehouse. Three different names. Data doesn't connect, reports don't match, decisions get delayed. <strong>Pernod Ricard loses time and money.</strong></div>
+    </div>
+
+    <!-- ══════ PART 2 ══════ -->
+    <div class="chapter" id="pc1">
+      <div class="sec-label">Part 2 of 2</div>
+      <div class="sec-title">The official map &mdash; Organizational Structure</div>
+      <div class="sec-sub">Click each building to discover the organizational pillar it represents</div>
+
+      <div class="scene-card">
+        <svg viewBox="0 0 672 168" xmlns="http://www.w3.org/2000/svg" id="city2">
+          <rect width="672" height="168" fill="#D6EAF5"/>
+          <circle cx="644" cy="20" rx="16" fill="#F9CB42" opacity=".38"/>
+          <circle cx="644" cy="20" rx="10" fill="#F9CB42" opacity=".6"/>
+          <ellipse cx="100" cy="17" rx="44" ry="11" fill="#fff" opacity=".64"/>
+          <ellipse cx="138" cy="11" rx="30" ry="9" fill="#fff" opacity=".48"/>
+          <ellipse cx="420" cy="10" rx="42" ry="11" fill="#fff" opacity=".56"/>
+          <rect y="132" width="672" height="36" fill="#C8B98A"/>
+          <rect y="122" width="672" height="13" fill="#9B9180"/>
+          <line x1="0" y1="128" x2="672" y2="128" stroke="#fff" stroke-width="1.2" stroke-dasharray="18 10" opacity=".3"/>
+          <rect y="118" width="672" height="6" fill="#B0A888"/>
+
+          <!-- Stream pill tags with downward arrows -->
+          <!-- R2D -->
+          <rect x="28" y="4" width="44" height="16" rx="7" fill="#7A5021"/>
+          <text x="50" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="Noto Sans,sans-serif">R2D</text>
+          <polygon points="50,20 45,27 55,27" fill="#7A5021"/>
+          <!-- S2P -->
+          <rect x="170" y="4" width="44" height="16" rx="7" fill="#C9A020"/>
+          <text x="192" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="Noto Sans,sans-serif">S2P</text>
+          <polygon points="192,20 187,27 197,27" fill="#C9A020"/>
+          <!-- O2C -->
+          <rect x="319" y="4" width="44" height="16" rx="7" fill="#C63A2F"/>
+          <text x="341" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="Noto Sans,sans-serif">O2C</text>
+          <polygon points="341,20 336,27 346,27" fill="#C63A2F"/>
+          <!-- F2S -->
+          <rect x="524" y="4" width="44" height="16" rx="7" fill="#4D4A91"/>
+          <text x="546" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="Noto Sans,sans-serif">F2S</text>
+          <polygon points="546,20 541,27 551,27" fill="#4D4A91"/>
+
+          <!-- B1 City Hall R2D -->
+          <g style="cursor:pointer" onclick="showBuilding('r2d')">
+            <rect x="14" y="28" width="102" height="88" rx="5" fill="#7A5021" opacity=".13"/>
+            <rect x="14" y="28" width="102" height="88" rx="5" fill="none" stroke="#7A5021" stroke-width="2"/>
+            <rect x="24" y="38" width="11" height="13" rx="2" fill="#7A5021" opacity=".34"/>
+            <rect x="41" y="38" width="11" height="13" rx="2" fill="#7A5021" opacity=".34"/>
+            <rect x="58" y="38" width="11" height="13" rx="2" fill="#7A5021" opacity=".34"/>
+            <rect x="75" y="38" width="11" height="13" rx="2" fill="#7A5021" opacity=".3"/>
+            <rect x="24" y="57" width="11" height="13" rx="2" fill="#7A5021" opacity=".27"/>
+            <rect x="41" y="57" width="11" height="13" rx="2" fill="#7A5021" opacity=".27"/>
+            <rect x="58" y="57" width="11" height="13" rx="2" fill="#7A5021" opacity=".27"/>
+            <rect x="75" y="57" width="11" height="13" rx="2" fill="#7A5021" opacity=".23"/>
+            <rect x="24" y="76" width="11" height="11" rx="2" fill="#7A5021" opacity=".2"/>
+            <rect x="41" y="76" width="11" height="11" rx="2" fill="#7A5021" opacity=".2"/>
+            <rect x="58" y="76" width="11" height="11" rx="2" fill="#7A5021" opacity=".2"/>
+            <rect x="75" y="76" width="11" height="11" rx="2" fill="#7A5021" opacity=".17"/>
+            <rect x="46" y="94" width="24" height="22" rx="3" fill="#7A5021" opacity=".4"/>
+          </g>
+          <text x="65" y="130" text-anchor="middle" font-size="9" font-weight="700" fill="#5C3A12" font-family="Noto Sans,sans-serif">City Hall</text>
+          <text x="65" y="141" text-anchor="middle" font-size="8" fill="#7A5021" font-family="Noto Sans,sans-serif">Company Code</text>
+
+          <!-- B2 Factory S2P -->
+          <g style="cursor:pointer" onclick="showBuilding('s2p')">
+            <rect x="158" y="48" width="102" height="68" rx="5" fill="#C9A020" opacity=".12"/>
+            <rect x="158" y="48" width="102" height="68" rx="5" fill="none" stroke="#C9A020" stroke-width="2"/>
+            <rect x="168" y="22" width="9" height="30" rx="3" fill="#9A7A10" opacity=".6"/>
+            <rect x="187" y="10" width="9" height="42" rx="3" fill="#9A7A10" opacity=".6"/>
+            <rect x="206" y="24" width="9" height="28" rx="3" fill="#9A7A10" opacity=".6"/>
+            <ellipse cx="172" cy="18" rx="7" ry="4" fill="#B8C4CE" opacity=".38"/>
+            <ellipse cx="191" cy="5" rx="7" ry="4" fill="#B8C4CE" opacity=".34"/>
+            <ellipse cx="210" cy="20" rx="6" ry="3" fill="#B8C4CE" opacity=".32"/>
+            <rect x="168" y="60" rx="2" width="15" height="13" fill="#C9A020" opacity=".5"/>
+            <rect x="191" y="60" rx="2" width="15" height="13" fill="#C9A020" opacity=".5"/>
+            <rect x="214" y="60" rx="2" width="15" height="13" fill="#C9A020" opacity=".46"/>
+            <rect x="184" y="84" width="24" height="32" rx="2" fill="#9A7A10" opacity=".3"/>
+          </g>
+          <text x="209" y="130" text-anchor="middle" font-size="9" font-weight="700" fill="#7A5800" font-family="Noto Sans,sans-serif">Factory</text>
+          <text x="209" y="141" text-anchor="middle" font-size="8" fill="#A07400" font-family="Noto Sans,sans-serif">Purchasing Org</text>
+
+          <!-- B3 Tower O2C -->
+          <g style="cursor:pointer" onclick="showBuilding('o2c')">
+            <rect x="307" y="28" width="96" height="88" rx="5" fill="#C63A2F" opacity=".09"/>
+            <rect x="307" y="28" width="96" height="88" rx="5" fill="none" stroke="#C63A2F" stroke-width="2"/>
+            <line x1="310" y1="42" x2="400" y2="42" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+            <line x1="310" y1="54" x2="400" y2="54" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+            <line x1="310" y1="66" x2="400" y2="66" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+            <line x1="310" y1="78" x2="400" y2="78" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+            <line x1="310" y1="90" x2="400" y2="90" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+            <line x1="310" y1="102" x2="400" y2="102" stroke="#C63A2F" stroke-width=".7" opacity=".25"/>
+            <line x1="355" y1="28" x2="355" y2="116" stroke="#C63A2F" stroke-width=".7" opacity=".14"/>
+            <rect x="315" y="36" width="78" height="12" rx="2" fill="#C63A2F" opacity=".11"/>
+            <rect x="329" y="102" width="36" height="14" rx="2" fill="#8B2020" opacity=".3"/>
+          </g>
+          <text x="355" y="130" text-anchor="middle" font-size="9" font-weight="700" fill="#9B2B22" font-family="Noto Sans,sans-serif">Sales Office</text>
+          <text x="355" y="141" text-anchor="middle" font-size="8" fill="#C63A2F" font-family="Noto Sans,sans-serif">Sales Organisation</text>
+
+          <!-- B4 Warehouse F2S -->
+          <g style="cursor:pointer" onclick="showBuilding('f2s')">
+            <rect x="458" y="72" width="204" height="46" rx="5" fill="#4D4A91" opacity=".09"/>
+            <rect x="458" y="72" width="204" height="46" rx="5" fill="none" stroke="#4D4A91" stroke-width="2"/>
+            <polygon points="448,74 672,74 660,52 460,52" fill="#36346B" opacity=".13"/>
+            <polygon points="448,74 672,74 660,52 460,52" fill="none" stroke="#4D4A91" stroke-width="1"/>
+            <rect x="470" y="82" width="28" height="36" rx="2" fill="#36346B" opacity=".2"/>
+            <rect x="506" y="82" width="28" height="36" rx="2" fill="#36346B" opacity=".2"/>
+            <rect x="542" y="82" width="28" height="36" rx="2" fill="#36346B" opacity=".2"/>
+            <rect x="578" y="82" width="28" height="36" rx="2" fill="#36346B" opacity=".18"/>
+            <rect x="614" y="82" width="28" height="36" rx="2" fill="#36346B" opacity=".16"/>
+            <rect x="471" y="77" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+            <rect x="491" y="77" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+            <rect x="511" y="77" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+            <rect x="531" y="77" width="10" height="6" rx="2" fill="#4D4A91" opacity=".32"/>
+          </g>
+          <text x="560" y="130" text-anchor="middle" font-size="9" font-weight="700" fill="#36346B" font-family="Noto Sans,sans-serif">Warehouse</text>
+          <text x="560" y="141" text-anchor="middle" font-size="8" fill="#4D4A91" font-family="Noto Sans,sans-serif">Plant &amp; Storage Location</text>
+        </svg>
+
+        <div class="click-hint">&#8631; Tap a building to reveal its organizational pillar</div>
+
+        <div class="info-panel" id="info-panel">
+          <div id="ip-tag" class="info-stream-tag"></div>
+          <div class="info-title" id="ip-title"></div>
+          <div class="info-desc" id="ip-desc"></div>
+          <div class="info-pr" id="ip-pr"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /wrap -->
+
+<script>
+var B={
+  r2d:{tag:'R2D stream',tBg:'rgba(122,80,33,.12)',tC:'#5C3A12',
+    title:'City Hall — Company Code',
+    desc:'The Company Code is the legal entity in SAP. Every financial transaction is recorded under this code. It is the foundation of accounting and financial reporting.',
+    pr:'Pernod Ricard: "FR0001 – Pernod Ricard France SA" · "SE0010 – The Absolut Company AB". Each legal entity has its own Company Code.'},
+  s2p:{tag:'S2P stream',tBg:'rgba(198,148,0,.12)',tC:'#7A5800',
+    title:'Factory — Purchasing Organisation',
+    desc:'The Purchasing Organisation serves as a subdivision unit based on purchasing requirements. It is in charge of materials and services purchasing for an entire site or group of sites.',
+    pr:'Pernod Ricard: "PR_EU01 – PR Europe Purchasing Org" · "IR01 – Irish Distillers Purchasing". Controls all supplier contracts and purchase orders.'},
+  o2c:{tag:'O2C stream',tBg:'rgba(198,58,47,.08)',tC:'#9B2B22',
+    title:'Sales Office — Sales Organisation',
+    desc:'The Sales Organisation designates a unit in charge of sales and distribution of goods and services. It represents a selling unit as a legal entity, defining customers, pricing and revenue per market.',
+    pr:'Pernod Ricard: "1010 – PR Europe Sales Org" · "2020 – Americas Premium Spirits" · "3030 – Travel Retail".'},
+  f2s:{tag:'F2S stream',tBg:'rgba(77,74,145,.09)',tC:'#36346B',
+    title:'Warehouse — Plant & Storage Location',
+    desc:'The Plant characterises a physical site used for procurement, production, storage or distribution. Storage Locations within define exact zones — the specific shelf where every bottle is tracked.',
+    pr:'Pernod Ricard: "FR02 – Cognac Bottling Plant" · "IE01 – Jameson Dublin" · Storage: "BW01 – Bonded Warehouse A" · "FG01 – Finished Goods Zone 1".'}
+};
+function showBuilding(k){
+  var d=B[k],p=document.getElementById('info-panel');
+  p.classList.add('show');
+  var t=document.getElementById('ip-tag');
+  t.textContent=d.tag;t.style.background=d.tBg;t.style.color=d.tC;
+  document.getElementById('ip-title').textContent=d.title;
+  document.getElementById('ip-desc').textContent=d.desc;
+  document.getElementById('ip-pr').textContent=d.pr;
+}
+function go(i){
+  ['pc0','pc1'].forEach(function(id,j){
+    document.getElementById(id).classList.toggle('active',j===i);
+  });
+  document.querySelectorAll('.tab').forEach(function(t,j){
+    t.classList.toggle('active',j===i);
+  });
+}
+</script>
+</body>
+</html>
